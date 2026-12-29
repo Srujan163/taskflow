@@ -113,18 +113,18 @@ The application comes pre-seeded with 8 distinct team roles enforcing strict OWA
 git clone <repo-url>
 cd teamflow-kanban
 
-# 2. Copy and configure environment
-cp .env.example .env
-# Edit .env — at minimum change SESSION_SECRET_KEY
-
-# 3. Start everything
+# 2. Start everything (migrations + demo seed run automatically)
 docker compose up --build
 ```
+
+Note: `docker-compose.yml` sets the backend environment directly (including a
+development `SESSION_SECRET_KEY`), so no `.env` file is needed for Option A.
+Change that secret in `docker-compose.yml` before any non-local deployment.
 
 Services will be available at:
 - **Frontend:** http://localhost:5173
 - **Backend API:** http://localhost:8000
-- **API Docs:** http://localhost:8000/docs
+- **API Docs:** http://localhost:8000/api/docs
 
 ---
 
@@ -135,8 +135,9 @@ Services will be available at:
 ```bash
 git clone <repo-url>
 cd teamflow-kanban
-cp .env.example .env
-# Edit .env with your settings
+cp backend/.env.example backend/.env
+# Edit backend/.env with your settings (at minimum SESSION_SECRET_KEY).
+# The backend reads backend/.env when run from the backend/ directory.
 ```
 
 #### Step 2 — Start infrastructure services
@@ -161,8 +162,13 @@ source venv/bin/activate
 # Install dependencies
 pip install -r requirements.txt
 
-# Run database migrations
+# Run database migrations (alembic reads DATABASE_URL from the shell,
+# not from backend/.env, so export it first — use the value from backend/.env)
+export DATABASE_URL=postgresql+asyncpg://kanban:kanban@localhost:5432/kanban_db
 alembic upgrade head
+
+# Seed demo data (idempotent)
+python -m scripts.seed
 
 # Start development server
 uvicorn app.main:app --reload --port 8000

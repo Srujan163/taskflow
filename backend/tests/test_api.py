@@ -18,7 +18,7 @@ from httpx import AsyncClient
 async def register_and_login(client: AsyncClient, name: str | None = None) -> tuple[str, str]:
     """Register a new user and return (email, password)."""
     email = f"user_{uuid.uuid4().hex[:10]}@test.com"
-        password = "Password123!"  # test-only account
+    password = "Password123!"  # test-only account
     r = await client.post(
         "/api/auth/register",
         json={"name": name or "Test User", "email": email, "password": password},
