@@ -1,4 +1,4 @@
-# TeamFlow — Kanban Board Application
+# TaskFlow — Kanban Board Application
 
 > A full-stack Kanban project management application with real-time collaboration, role-based access control, and a clean, modern UI.
 
@@ -111,7 +111,7 @@ The application comes pre-seeded with 8 distinct team roles enforcing strict OWA
 ```bash
 # 1. Clone the repository
 git clone <repo-url>
-cd teamflow-kanban
+cd taskflow
 
 # 2. Start everything (migrations + demo seed run automatically)
 docker compose up --build
@@ -134,7 +134,7 @@ Services will be available at:
 
 ```bash
 git clone <repo-url>
-cd teamflow-kanban
+cd taskflow
 cp backend/.env.example backend/.env
 # Edit backend/.env with your settings (at minimum SESSION_SECRET_KEY).
 # The backend reads backend/.env when run from the backend/ directory.
